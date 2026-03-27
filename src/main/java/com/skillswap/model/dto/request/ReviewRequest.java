@@ -1,0 +1,22 @@
+package com.skillswap.model.dto.request;
+
+import jakarta.validation.constraints.*;
+import lombok.Data;
+
+public class ReviewRequest {
+    @Data
+    public static class Create {
+        @NotNull(message = "Match ID is required")
+        private Long matchId;
+
+        @NotNull(message = "Reviewee ID is required")
+        private Long revieweeId;
+
+        @NotNull(message = "Rating is required")
+        @Min(value = 1, message = "Rating must be at least 1")
+        @Max(value = 5, message = "Rating must be at most 5")
+        private Integer rating;
+
+        private String comment;
+    }
+}
