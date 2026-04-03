@@ -53,10 +53,10 @@ public class AuthService {
         UserDetails userDetails = userDetailsService.loadUserByUsername(request.getEmail());
         String token = jwtUtil.generateToken(userDetails, user.getId(), user.getRole());
 
-        return AuthResponse.builder()
-                .token(token)
-                .type("Bearer")
-                .user(UserResponse.from(user))
-                .build();
+       AuthResponse response = new AuthResponse();
+        response.setToken(token);
+        response.setType("Bearer");
+        response.setUser(UserResponse.from(user));
+        return response;
     }
 }

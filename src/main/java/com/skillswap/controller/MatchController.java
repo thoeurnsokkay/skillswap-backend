@@ -28,12 +28,21 @@ public class MatchController {
                 .map(User::getId).orElseThrow();
     }
 
-    @GetMapping("/suggestions")
-    public ResponseEntity<ApiResponse<List<MatchSuggestionResponse>>> getSuggestions(
-            @AuthenticationPrincipal UserDetails userDetails) {
-        Long userId = getCurrentUserId(userDetails);
-        return ResponseEntity.ok(ApiResponse.ok(matchService.getSuggestions(userId)));
-    }
+    // @GetMapping("/suggestions")
+    // public ResponseEntity<ApiResponse<List<MatchSuggestionResponse>>> getSuggestions(
+    //         @AuthenticationPrincipal UserDetails userDetails) {
+    //     Long userId = getCurrentUserId(userDetails);
+    //     return ResponseEntity.ok(ApiResponse.ok(matchService.getSuggestions(userId)));
+    // }
+
+@GetMapping("/suggestions")
+public ResponseEntity<ApiResponse<List<MatchSuggestionResponse>>> getSuggestions(
+        @AuthenticationPrincipal UserDetails userDetails) {
+    Long userId = getCurrentUserId(userDetails);
+    System.out.println(">>> EMAIL: " + userDetails.getUsername());
+    System.out.println(">>> CURRENT USER ID: " + userId);
+    return ResponseEntity.ok(ApiResponse.ok(matchService.getSuggestions(userId)));
+}
 
     @PostMapping
     public ResponseEntity<ApiResponse<MatchResponse>> createMatch(

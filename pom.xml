@@ -73,12 +73,19 @@
         </dependency>
 
         <!-- Lombok -->
-        <dependency>
+        <!-- <dependency>
             <groupId>org.projectlombok</groupId>
             <artifactId>lombok</artifactId>
             <version>1.18.32</version>
             <optional>true</optional>
-        </dependency>
+        </dependency> -->
+        <!-- Lombok -->
+<dependency>
+    <groupId>org.projectlombok</groupId>
+    <artifactId>lombok</artifactId>
+    <version>1.18.30</version>
+    <optional>true</optional>
+</dependency>
 
         <!-- Test -->
         <dependency>
@@ -91,6 +98,12 @@
             <artifactId>spring-security-test</artifactId>
             <scope>test</scope>
         </dependency>
+        <dependency>
+    <groupId>com.cloudinary</groupId>
+    <artifactId>cloudinary-http44</artifactId>
+    <version>1.36.0</version>
+</dependency>
+
     </dependencies>
 
     <build>
@@ -113,11 +126,16 @@
                 <artifactId>maven-compiler-plugin</artifactId>
                 <configuration>
                     <annotationProcessorPaths>
-                        <path>
+                        <!-- <path>
                             <groupId>org.projectlombok</groupId>
                             <artifactId>lombok</artifactId>
                             <version>1.18.32</version>
-                        </path>
+                        </path> -->
+                        <path>
+    <groupId>org.projectlombok</groupId>
+    <artifactId>lombok</artifactId>
+    <version>1.18.30</version>
+</path>
                     </annotationProcessorPaths>
                 </configuration>
             </plugin>

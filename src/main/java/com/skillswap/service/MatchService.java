@@ -25,9 +25,21 @@ public class MatchService {
 
     // ── Matching Algorithm ──────────────────────────────────────────────────
     public List<MatchSuggestionResponse> getSuggestions(Long currentUserId) {
-        // Get current user's skills
+
+        // ── DEBUG START ──────────────────────────────────────────────────────
+        System.out.println("========================================");
+        System.out.println("DEBUG getSuggestions()");
+        System.out.println("Current User ID: " + currentUserId);
+
         List<Skill> myOffered = skillRepository.findByUserIdAndType(currentUserId, "OFFERED");
         List<Skill> myWanted  = skillRepository.findByUserIdAndType(currentUserId, "WANTED");
+
+        System.out.println("My OFFERED skills count: " + myOffered.size());
+        myOffered.forEach(s -> System.out.println("  OFFERED: " + s.getSkillName()));
+
+        System.out.println("My WANTED skills count: " + myWanted.size());
+        myWanted.forEach(s -> System.out.println("  WANTED: " + s.getSkillName()));
+        // ── DEBUG END ────────────────────────────────────────────────────────
 
         Set<String> myOfferedNames = myOffered.stream()
                 .map(s -> s.getSkillName().toLowerCase()).collect(Collectors.toSet());
@@ -38,8 +50,11 @@ public class MatchService {
         List<Match> existingMatches = matchRepository.findAllByUserId(currentUserId);
         Set<Long> alreadyMatchedIds = new HashSet<>();
         for (Match m : existingMatches) {
-            alreadyMatchedIds.add(m.getUser1().getId());
-            alreadyMatchedIds.add(m.getUser2().getId());
+            // Only block PENDING or ACCEPTED — allow re-match after REJECTED
+            if (!m.getStatus().equals("REJECTED")) {
+                alreadyMatchedIds.add(m.getUser1().getId());
+                alreadyMatchedIds.add(m.getUser2().getId());
+            }
         }
         alreadyMatchedIds.add(currentUserId);
 
@@ -48,11 +63,22 @@ public class MatchService {
                 .filter(u -> !alreadyMatchedIds.contains(u.getId()))
                 .collect(Collectors.toList());
 
+        // ── DEBUG ────────────────────────────────────────────────────────────
+        System.out.println("Candidates to check: " + allUsers.size());
+        allUsers.forEach(u -> System.out.println("  Candidate: " + u.getId() + " - " + u.getName()));
+        // ── DEBUG ────────────────────────────────────────────────────────────
+
         List<MatchSuggestionResponse> suggestions = new ArrayList<>();
 
         for (User candidate : allUsers) {
             List<Skill> theirOffered = skillRepository.findByUserIdAndType(candidate.getId(), "OFFERED");
             List<Skill> theirWanted  = skillRepository.findByUserIdAndType(candidate.getId(), "WANTED");
+
+            // ── DEBUG ────────────────────────────────────────────────────────
+            System.out.println("--- Checking candidate: " + candidate.getName() + " (id=" + candidate.getId() + ")");
+            System.out.println("    Their OFFERED: " + theirOffered.stream().map(Skill::getSkillName).collect(Collectors.toList()));
+            System.out.println("    Their WANTED:  " + theirWanted.stream().map(Skill::getSkillName).collect(Collectors.toList()));
+            // ── DEBUG ────────────────────────────────────────────────────────
 
             // Skills they offer that I want
             List<Skill> theyCanTeachMe = theirOffered.stream()
@@ -64,17 +90,28 @@ public class MatchService {
                     .filter(s -> myOfferedNames.contains(s.getSkillName().toLowerCase()))
                     .collect(Collectors.toList());
 
+            // ── DEBUG ────────────────────────────────────────────────────────
+            System.out.println("    theyCanTeachMe: " + theyCanTeachMe.stream().map(Skill::getSkillName).collect(Collectors.toList()));
+            System.out.println("    iCanTeachThem:  " + iCanTeachThem.stream().map(Skill::getSkillName).collect(Collectors.toList()));
+            // ── DEBUG ────────────────────────────────────────────────────────
+
             // Only suggest if MUTUAL benefit exists
             if (!theyCanTeachMe.isEmpty() && !iCanTeachThem.isEmpty()) {
                 int score = theyCanTeachMe.size() + iCanTeachThem.size();
+                System.out.println("    ✅ MATCH FOUND with " + candidate.getName() + " score=" + score);
                 suggestions.add(MatchSuggestionResponse.builder()
                         .user(UserResponse.from(candidate))
                         .theirOfferedSkills(theyCanTeachMe.stream().map(SkillResponse::from).collect(Collectors.toList()))
                         .theirWantedSkills(iCanTeachThem.stream().map(SkillResponse::from).collect(Collectors.toList()))
                         .matchScore(score)
                         .build());
+            } else {
+                System.out.println("    ❌ No mutual match with " + candidate.getName());
             }
         }
+
+        System.out.println("Total suggestions: " + suggestions.size());
+        System.out.println("========================================");
 
         // Sort by best score first
         suggestions.sort((a, b) -> b.getMatchScore() - a.getMatchScore());
