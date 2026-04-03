@@ -13,6 +13,7 @@ public class UserResponse {
     private String name;
     private String email;
     private String role;
+    private Boolean isActive;
     private String bio;
     private String avatarUrl;
     private String location;
@@ -21,7 +22,7 @@ public class UserResponse {
     public static UserResponse from(User u) {
         return UserResponse.builder()
                 .id(u.getId()).name(u.getName()).email(u.getEmail())
-                .role(u.getRole()).bio(u.getBio()).avatarUrl(u.getAvatarUrl())
+            .role(u.getRole()).isActive(u.getIsActive()).bio(u.getBio()).avatarUrl(u.getAvatarUrl())
                 .location(u.getLocation()).createdAt(u.getCreatedAt())
                 .build();
     }

@@ -52,6 +52,7 @@ public class SkillService {
                 .category(request.getCategory())
                 .type(request.getType())
                 .level(request.getLevel())
+            .moderationStatus("PENDING")
                 .build();
 
         return SkillResponse.from(skillRepository.save(skill));

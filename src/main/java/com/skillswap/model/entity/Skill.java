@@ -34,6 +34,10 @@ public class Skill {
     @Column(length = 20)
     private String level; // BEGINNER | INTERMEDIATE | EXPERT
 
+    @Builder.Default
+    @Column(name = "moderation_status", length = 20)
+    private String moderationStatus = "PENDING"; // PENDING | ACTIVE | ARCHIVED
+
     @Column(name = "created_at", updatable = false)
     private LocalDateTime createdAt = LocalDateTime.now();
 }

@@ -1,9 +1,13 @@
 package com.skillswap.controller;
 
 import com.skillswap.model.dto.response.ResourceResponse;
+import com.skillswap.model.entity.User;
+import com.skillswap.repository.UserRepository;
 import com.skillswap.service.ResourceService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.http.ResponseEntity;
+import org.springframework.security.core.annotation.AuthenticationPrincipal;
+import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -17,6 +21,13 @@ import java.util.Map;
 public class ResourceController {
 
     private final ResourceService resourceService;
+    private final UserRepository userRepository;
+
+    private Long getCurrentUserId(UserDetails userDetails) {
+        return userRepository.findByEmail(userDetails.getUsername())
+                .map(User::getId)
+                .orElseThrow(() -> new RuntimeException("User not found"));
+    }
 
     // GET /api/resources/match/{matchId}
     @GetMapping("/match/{matchId}")
@@ -31,19 +42,25 @@ public class ResourceController {
     public ResponseEntity<ResourceResponse> upload(
             @RequestParam("file")       MultipartFile file,
             @RequestParam("matchId")    Long matchId,
-            @RequestParam("uploaderId") Long uploaderId
+            @AuthenticationPrincipal UserDetails userDetails
     ) throws IOException {
+        Long currentUserId = getCurrentUserId(userDetails);
         return ResponseEntity.ok(
-            resourceService.upload(file, matchId, uploaderId)
+            resourceService.upload(file, matchId, currentUserId)
         );
     }
 
     // DELETE /api/resources/{id}
     @DeleteMapping("/{id}")
     public ResponseEntity<Map<String, String>> delete(
-            @PathVariable Long id
+            @PathVariable Long id,
+            @AuthenticationPrincipal UserDetails userDetails
     ) throws IOException {
-        resourceService.delete(id);
+        Long currentUserId = getCurrentUserId(userDetails);
+        String currentRole = userRepository.findById(currentUserId)
+                .map(User::getRole)
+                .orElse("USER");
+        resourceService.delete(id, currentUserId, currentRole);
         return ResponseEntity.ok(Map.of("message", "Deleted successfully"));
     }
 

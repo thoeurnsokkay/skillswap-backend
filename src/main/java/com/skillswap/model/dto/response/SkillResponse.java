@@ -16,6 +16,7 @@ public class SkillResponse {
     private String category;
     private String type;
     private String level;
+    private String moderationStatus;
     private LocalDateTime createdAt;
 
     public static SkillResponse from(Skill s) {
@@ -27,6 +28,7 @@ public class SkillResponse {
                 .category(s.getCategory())
                 .type(s.getType())
                 .level(s.getLevel())
+                .moderationStatus(s.getModerationStatus())
                 .createdAt(s.getCreatedAt())
                 .build();
     }

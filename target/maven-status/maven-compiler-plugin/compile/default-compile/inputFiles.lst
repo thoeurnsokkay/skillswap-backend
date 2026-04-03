@@ -1,50 +1,65 @@
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\entity\Match.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\service\UserService.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\config\SecurityConfig.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\dto\request\ReviewRequest.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\controller\ResourceController.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\dto\request\UserUpdateRequest.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\dto\request\MessageRequest.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\controller\ReviewController.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\repository\ResourceRepository.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\dto\request\MatchRequest.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\dto\response\ReviewResponse.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\controller\AdminController.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\entity\Message.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\service\SkillService.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\security\JwtAuthFilter.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\repository\SkillRepository.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\dto\request\SkillRequest.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\dto\response\ApiResponse.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\dto\response\ResourceResponse.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\service\MatchService.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\repository\MessageRepository.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\service\AuthService.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\service\MessageService.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\dto\response\AuthResponse.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\SkillSwapApplication.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\exception\ResourceNotFoundException.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\dto\response\MessageResponse.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\entity\Review.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\service\ReviewService.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\controller\UserController.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\dto\request\AuthRequest.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\controller\MessageController.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\entity\Skill.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\controller\MatchController.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\security\JwtUtil.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\config\WebConfig.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\exception\GlobalExceptionHandler.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\repository\UserRepository.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\repository\ReviewRepository.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\entity\User.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\controller\AuthController.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\dto\response\MatchSuggestionResponse.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\service\ResourceService.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\dto\response\UserResponse.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\security\UserDetailsServiceImpl.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\entity\Resource.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\dto\response\SkillResponse.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\repository\MatchRepository.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\model\dto\response\MatchResponse.java
-D:\Wink_Bank\skillswap-backend\src\main\java\com\skillswap\controller\SkillController.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\response\CourseResourceResponse.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\request\MatchRequest.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\response\MatchResponse.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\exception\GlobalExceptionHandler.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\service\UserService.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\service\SkillService.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\request\AdminUserCreateRequest.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\service\CourseService.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\repository\CourseRepository.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\security\JwtUtil.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\controller\MatchController.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\repository\ResourceRepository.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\controller\ResourceController.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\repository\ReviewRepository.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\service\ReviewService.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\request\MessageRequest.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\security\UserDetailsServiceImpl.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\request\SkillRequest.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\request\UserUpdateRequest.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\response\ApiResponse.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\repository\MatchRepository.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\service\AuthService.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\response\CourseLessonResponse.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\repository\CourseLessonRepository.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\entity\CourseLesson.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\response\ReviewResponse.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\controller\MessageController.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\service\MatchService.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\response\UserResponse.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\entity\Resource.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\controller\SkillController.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\response\SkillResponse.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\request\AdminUserUpdateRequest.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\controller\CourseController.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\SkillSwapApplication.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\controller\UserController.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\response\ResourceResponse.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\repository\CourseResourceRepository.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\entity\Review.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\controller\ReviewController.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\response\AuthResponse.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\config\SecurityConfig.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\repository\MessageRepository.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\security\JwtAuthFilter.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\request\AuthRequest.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\response\CourseSummaryResponse.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\response\CourseDetailResponse.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\service\ResourceService.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\controller\AdminController.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\repository\UserRepository.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\exception\ResourceNotFoundException.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\entity\Match.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\response\MatchSuggestionResponse.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\config\WebConfig.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\request\CourseRequest.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\entity\Course.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\response\MessageResponse.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\repository\SkillRepository.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\entity\Message.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\controller\AuthController.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\entity\Skill.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\service\MessageService.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\entity\CourseResource.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\request\ReviewRequest.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\entity\User.java

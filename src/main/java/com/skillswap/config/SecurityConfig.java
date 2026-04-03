@@ -134,7 +134,7 @@ public class SecurityConfig {
             .authorizeHttpRequests(auth -> auth
                 .requestMatchers("/api/auth/**").permitAll()
                 .requestMatchers("/api/skills/categories").permitAll()
-                .requestMatchers("/uploads/**").permitAll() // ✅ បន្ថែមនេះ
+                .requestMatchers("/uploads/**").permitAll() 
                 .requestMatchers("/api/admin/**").hasRole("ADMIN")
                 .anyRequest().authenticated()
             )

@@ -102,9 +102,12 @@
 package com.skillswap.service;
 
 import com.skillswap.model.entity.Resource;
+import com.skillswap.model.entity.Match;
 import com.skillswap.model.dto.response.ResourceResponse;
+import com.skillswap.repository.MatchRepository;
 import com.skillswap.repository.ResourceRepository;
 import lombok.RequiredArgsConstructor;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 import org.springframework.web.multipart.MultipartFile;
 
@@ -120,6 +123,7 @@ import java.util.stream.Collectors;
 public class ResourceService {
 
     private final ResourceRepository resourceRepository;
+    private final MatchRepository matchRepository;
 
     // ── Get all resources for a match ─────────────────────────────────────────
     public List<ResourceResponse> getByMatchId(Long matchId) {
@@ -174,6 +178,17 @@ public class ResourceService {
         Long uploaderId
 ) throws IOException {
 
+    Match match = matchRepository.findById(matchId)
+            .orElseThrow(() -> new RuntimeException("Match not found"));
+
+    boolean isParticipant = match.getUser1().getId().equals(uploaderId) || match.getUser2().getId().equals(uploaderId);
+    if (!isParticipant) {
+        throw new AccessDeniedException("You can only upload resources to your own match");
+    }
+    if (!"ACCEPTED".equalsIgnoreCase(match.getStatus())) {
+        throw new IllegalStateException("Resources can only be uploaded to accepted matches");
+    }
+
     Path uploadPath = Paths.get("uploads");
     if (!Files.exists(uploadPath)) {
         Files.createDirectories(uploadPath);
@@ -210,9 +225,15 @@ public class ResourceService {
 }
 
     // ── Delete resource ────────────────────────────────────────────────────────
-    public void delete(Long id) throws IOException {
+    public void delete(Long id, Long currentUserId, String currentRole) throws IOException {
         Resource resource = resourceRepository.findById(id)
                 .orElseThrow(() -> new RuntimeException("Resource not found"));
+
+        boolean isOwner = resource.getUploaderId() != null && resource.getUploaderId().equals(currentUserId);
+        boolean isAdmin = "ADMIN".equalsIgnoreCase(currentRole);
+        if (!isOwner && !isAdmin) {
+            throw new AccessDeniedException("You can only delete your own resources");
+        }
 
         // Delete file from uploads folder
         Path filePath = Paths.get(resource.getFileUrl().substring(1));

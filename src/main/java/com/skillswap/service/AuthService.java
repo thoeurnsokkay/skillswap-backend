@@ -10,6 +10,7 @@ import com.skillswap.security.JwtUtil;
 import lombok.RequiredArgsConstructor;
 import org.springframework.security.authentication.AuthenticationManager;
 import org.springframework.security.authentication.UsernamePasswordAuthenticationToken;
+import org.springframework.security.access.AccessDeniedException;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.crypto.password.PasswordEncoder;
@@ -43,6 +44,11 @@ public class AuthService {
     }
 
     public AuthResponse login(AuthRequest.Login request) {
+        User existing = userRepository.findByEmail(request.getEmail()).orElse(null);
+        if (existing != null && Boolean.FALSE.equals(existing.getIsActive())) {
+            throw new AccessDeniedException("Your account is banned. Please contact admin.");
+        }
+
         authenticationManager.authenticate(
                 new UsernamePasswordAuthenticationToken(request.getEmail(), request.getPassword())
         );
