@@ -13,4 +13,10 @@ public class MessageRequest {
         @NotBlank(message = "Message content cannot be empty")
         private String content;
     }
+
+    @Data
+    public static class Update {
+        @NotBlank(message = "Message content cannot be empty")
+        private String content;
+    }
 }

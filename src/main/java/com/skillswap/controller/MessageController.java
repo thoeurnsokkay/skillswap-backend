@@ -62,4 +62,13 @@ public class MessageController {
         messageService.deleteMessage(id, userId);
         return ResponseEntity.ok(ApiResponse.ok("Message deleted", null));
     }
+
+    @PutMapping("/{id}")
+    public ResponseEntity<ApiResponse<MessageResponse>> editMessage(
+            @PathVariable Long id,
+            @Valid @RequestBody MessageRequest.Update request,
+            @AuthenticationPrincipal UserDetails userDetails) {
+        Long userId = getCurrentUserId(userDetails);
+        return ResponseEntity.ok(ApiResponse.ok("Message updated", messageService.editMessage(id, request, userId)));
+    }
 }

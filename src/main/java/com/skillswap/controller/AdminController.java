@@ -1,6 +1,7 @@
 package com.skillswap.controller;
 
 import com.skillswap.model.dto.request.AdminUserCreateRequest;
+import com.skillswap.model.dto.request.AdminSkillCreateRequest;
 import com.skillswap.model.dto.request.AdminUserUpdateRequest;
 import com.skillswap.model.dto.response.*;
 import com.skillswap.model.entity.Skill;
@@ -129,6 +130,24 @@ public class AdminController {
         }
         userRepository.deleteById(id);
         return ResponseEntity.ok(ApiResponse.ok("User deleted", null));
+    }
+
+    @PostMapping("/skills")
+    public ResponseEntity<ApiResponse<SkillResponse>> createSkillForUser(@Valid @RequestBody AdminSkillCreateRequest request) {
+        User user = userRepository.findById(request.getUserId())
+                .orElseThrow(() -> new RuntimeException("User not found"));
+
+        Skill skill = Skill.builder()
+                .user(user)
+                .skillName(request.getSkillName())
+                .category(request.getCategory())
+                .type(request.getType())
+                .level(request.getLevel())
+                .moderationStatus("PENDING")
+                .build();
+
+        Skill saved = skillRepository.save(skill);
+        return ResponseEntity.ok(ApiResponse.ok("Skill created", SkillResponse.from(saved)));
     }
 
     @PutMapping("/skills/{id}/approve")

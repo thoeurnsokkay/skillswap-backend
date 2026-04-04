@@ -1,5 +1,6 @@
 package com.skillswap.model.dto.request;
 
+import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.Size;
 import lombok.Data;
 
@@ -11,4 +12,7 @@ public class UserUpdateRequest {
     private String bio;
     private String location;
     private String avatarUrl;
+
+    @Email(message = "Invalid email format")
+    private String email;
 }

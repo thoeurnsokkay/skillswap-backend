@@ -74,8 +74,17 @@ public class Message {
     private String content;
 
     @Column(name = "is_read")
+    @Builder.Default
     private Boolean isRead = false;
 
-    @Column(name = "sent_at", updatable = false)
+    @Column(name = "sent_at", nullable = false, updatable = false)
+    @Builder.Default
     private LocalDateTime sentAt = LocalDateTime.now();
+
+    @PrePersist
+    public void prePersist() {
+        if (sentAt == null) {
+            sentAt = LocalDateTime.now();
+        }
+    }
 }

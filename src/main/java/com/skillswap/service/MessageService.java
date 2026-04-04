@@ -9,6 +9,7 @@ import lombok.RequiredArgsConstructor;
 import org.springframework.security.access.AccessDeniedException;
 import org.springframework.stereotype.Service;
 
+import java.time.LocalDateTime;
 import java.util.List;
 import java.util.stream.Collectors;
 
@@ -53,6 +54,7 @@ public class MessageService {
                 .match(match).sender(sender)
                 .content(request.getContent())
                 .isRead(false)
+                .sentAt(LocalDateTime.now())
                 .build();
 
         return MessageResponse.from(messageRepository.save(message));
@@ -75,5 +77,22 @@ public class MessageService {
             throw new AccessDeniedException("You can only delete your own messages");
         }
         messageRepository.deleteById(messageId);
+    }
+
+    public MessageResponse editMessage(Long messageId, MessageRequest.Update request, Long currentUserId) {
+        Message message = messageRepository.findById(messageId)
+                .orElseThrow(() -> new ResourceNotFoundException("Message not found"));
+
+        Match match = message.getMatch();
+        if (!match.getUser1().getId().equals(currentUserId) && !match.getUser2().getId().equals(currentUserId)) {
+            throw new AccessDeniedException("Not a participant of this match");
+        }
+
+        if (!message.getSender().getId().equals(currentUserId)) {
+            throw new AccessDeniedException("You can only edit your own messages");
+        }
+
+        message.setContent(request.getContent().trim());
+        return MessageResponse.from(messageRepository.save(message));
     }
 }

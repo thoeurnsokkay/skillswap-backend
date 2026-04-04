@@ -12,6 +12,7 @@ import org.springframework.http.ResponseEntity;
 import org.springframework.security.core.annotation.AuthenticationPrincipal;
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.web.bind.annotation.*;
+import org.springframework.web.multipart.MultipartFile;
 import com.skillswap.model.entity.User;
 
 import java.util.List;
@@ -51,6 +52,15 @@ public class UserController {
             @AuthenticationPrincipal UserDetails userDetails) {
         Long currentUserId = getCurrentUserId(userDetails);
         return ResponseEntity.ok(ApiResponse.ok("Profile updated", userService.updateUser(id, request, currentUserId)));
+    }
+
+    @PostMapping("/{id}/avatar")
+    public ResponseEntity<ApiResponse<UserResponse>> uploadAvatar(
+            @PathVariable Long id,
+            @RequestParam("file") MultipartFile file,
+            @AuthenticationPrincipal UserDetails userDetails) {
+        Long currentUserId = getCurrentUserId(userDetails);
+        return ResponseEntity.ok(ApiResponse.ok("Avatar updated", userService.uploadAvatar(id, file, currentUserId)));
     }
 
     @DeleteMapping("/{id}")

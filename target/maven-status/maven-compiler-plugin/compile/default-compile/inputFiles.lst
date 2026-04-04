@@ -45,6 +45,7 @@ D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\s
 D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\request\AuthRequest.java
 D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\response\CourseSummaryResponse.java
 D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\response\CourseDetailResponse.java
+D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\model\dto\request\AdminSkillCreateRequest.java
 D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\service\ResourceService.java
 D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\controller\AdminController.java
 D:\Wink_Bank\1. Final\skill-swap\skillswap-backend\src\main\java\com\skillswap\repository\UserRepository.java
